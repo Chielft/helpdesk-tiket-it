@@ -1,6 +1,4 @@
 <?php
-// controllers/TicketController.php
-// Menangani CRUD tiket, assign teknisi, filter, dan update status
 
 require_once __DIR__ . '/../models/Ticket.php';
 require_once __DIR__ . '/../models/User.php';
@@ -17,7 +15,6 @@ class TicketController
         $this->ticketModel = new Ticket($db);
     }
 
-    // Form buat tiket baru (role: user)
     public function showCreateForm()
     {
         require __DIR__ . '/../views/user/create_ticket.php';
@@ -45,7 +42,6 @@ class TicketController
         ]);
 
         if ($success) {
-            // TODO: panggil service notifikasi email (PHPMailer) di sini
             header('Location: ' . BASE_URL . 'index.php?page=user_dashboard&created=1');
             exit;
         }
@@ -54,14 +50,12 @@ class TicketController
         require __DIR__ . '/../views/user/create_ticket.php';
     }
 
-    // Daftar tiket milik user yang login
     public function myTickets()
     {
         $tickets = $this->ticketModel->getByUser($_SESSION['user_id']);
         require __DIR__ . '/../views/user/my_tickets.php';
     }
 
-    // Detail tiket (dipakai oleh user, teknisi, dan admin — view berbeda per role)
     public function detail()
     {
         $id = (int) ($_GET['id'] ?? 0);
@@ -76,7 +70,6 @@ class TicketController
         require __DIR__ . '/../views/user/ticket_detail.php';
     }
 
-    // Daftar tiket yang ditugaskan ke teknisi yang login
     public function myAssignedTickets()
     {
         $tickets = $this->ticketModel->getByTeknisi($_SESSION['user_id']);
@@ -100,7 +93,6 @@ class TicketController
         exit;
     }
 
-    // Admin: lihat semua tiket dengan filter
     public function allTickets()
     {
         $filters = [
@@ -113,7 +105,6 @@ class TicketController
         require __DIR__ . '/../views/admin/all_tickets.php';
     }
 
-    // Admin: assign tiket ke teknisi
     public function assignTeknisi()
     {
         $ticketId = (int) ($_POST['ticket_id'] ?? 0);
@@ -126,7 +117,6 @@ class TicketController
         }
 
         $this->ticketModel->assignTeknisi($ticketId, $teknisiId);
-        // TODO: kirim notifikasi email ke teknisi yang ditugaskan
         header('Location: ' . BASE_URL . 'index.php?page=admin_all_tickets&assigned=1');
         exit;
     }

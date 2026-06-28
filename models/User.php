@@ -1,7 +1,4 @@
 <?php
-// models/User.php
-// Model untuk entitas users — menggunakan PDO prepared statements (mencegah SQL Injection)
-
 class User
 {
     private $conn;

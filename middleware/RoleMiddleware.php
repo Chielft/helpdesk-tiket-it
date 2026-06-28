@@ -1,7 +1,4 @@
 <?php
-// middleware/RoleMiddleware.php
-// Middleware sederhana untuk autentikasi dan otorisasi berbasis role (RBAC)
-
 class RoleMiddleware
 {
     /**

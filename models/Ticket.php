@@ -1,7 +1,4 @@
 <?php
-// models/Ticket.php
-// Model untuk entitas tiket — CRUD lengkap dengan prepared statements
-
 class Ticket
 {
     private $conn;

@@ -1,7 +1,4 @@
 <?php
-// controllers/AdminController.php
-// Dashboard statistik untuk admin
-
 require_once __DIR__ . '/../models/Ticket.php';
 
 class AdminController

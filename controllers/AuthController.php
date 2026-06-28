@@ -1,6 +1,4 @@
 <?php
-// controllers/AuthController.php
-// Menangani login, register, dan logout
 
 require_once __DIR__ . '/../models/User.php';
 require_once __DIR__ . '/../helpers/Validator.php';
@@ -45,7 +43,6 @@ class AuthController
             return;
         }
 
-        // Set session setelah autentikasi berhasil
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['nama'] = $user['nama'];
         $_SESSION['email'] = $user['email'];
@@ -72,7 +69,6 @@ class AuthController
             return;
         }
 
-        // role_id 1 = user (default untuk pendaftar baru)
         $success = $this->userModel->create([
             'nama' => $nama,
             'email' => $email,
@@ -99,7 +95,6 @@ class AuthController
 
     private function mapRoleIdToName(int $roleId): string
     {
-        // Sesuaikan dengan isi tabel roles di database
         $map = [1 => 'user', 2 => 'teknisi', 3 => 'admin'];
         return $map[$roleId] ?? 'user';
     }

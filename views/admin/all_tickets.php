@@ -48,7 +48,6 @@
                                 <input type="hidden" name="ticket_id" value="<?= $t['id'] ?>">
                                 <select name="teknisi_id" required>
                                     <option value="">Pilih Teknisi</option>
-                                    <!-- TODO: looping data teknisi dari User::getAllTeknisi() -->
                                 </select>
                                 <button type="submit" class="btn-link">Assign</button>
                             </form>
