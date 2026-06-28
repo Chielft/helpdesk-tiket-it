@@ -1,7 +1,4 @@
 <?php
-// config/database.php
-// Konfigurasi koneksi database menggunakan PDO
-
 class Database
 {
     private $host = "localhost";

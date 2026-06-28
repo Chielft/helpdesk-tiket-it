@@ -1,8 +1,4 @@
 <?php
-// helpers/Validator.php
-// Kumpulan fungsi bantu untuk validasi dan sanitasi input
-// Tujuan: mencegah XSS dan memastikan data yang masuk sesuai format
-
 class Validator
 {
     /**

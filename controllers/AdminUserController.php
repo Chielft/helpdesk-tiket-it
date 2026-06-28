@@ -1,7 +1,4 @@
 <?php
-// controllers/AdminUserController.php
-// Menangani CRUD user + ubah role untuk panel admin
-
 require_once __DIR__ . '/../models/User.php';
 require_once __DIR__ . '/../helpers/Validator.php';
 
@@ -16,7 +13,6 @@ class AdminUserController
         $this->userModel = new User($db);
     }
 
-    // Daftar semua user
     public function index()
     {
         $users = $this->userModel->getAll();
@@ -24,14 +20,12 @@ class AdminUserController
         require __DIR__ . '/../views/admin/users/index.php';
     }
 
-    // Form tambah user baru
     public function showCreateForm()
     {
         $roles = $this->userModel->getAllRoles();
         require __DIR__ . '/../views/admin/users/create.php';
     }
 
-    // Simpan user baru
     public function store()
     {
         $nama     = Validator::sanitize($_POST['nama'] ?? '');
@@ -91,7 +85,6 @@ class AdminUserController
         require __DIR__ . '/../views/admin/users/edit.php';
     }
 
-    // Update data user (nama, email, role) — password hanya diupdate jika diisi
     public function update()
     {
         $id     = (int) ($_POST['user_id'] ?? 0);
@@ -105,7 +98,6 @@ class AdminUserController
         if (!Validator::isValidEmail($email)) $errors[] = "Format email tidak valid.";
         if ($roleId <= 0)                    $errors[] = "Role tidak valid.";
 
-        // Cek email duplikat (kecuali email milik user ini sendiri)
         $existing = $this->userModel->findByEmail($email);
         if ($existing && $existing['id'] != $id) {
             $errors[] = "Email sudah digunakan user lain.";
@@ -124,8 +116,6 @@ class AdminUserController
             'email'   => $email,
             'role_id' => $roleId,
         ];
-
-        // Update password hanya jika field password diisi
         if (!empty($password)) {
             if (!Validator::isValidPassword($password)) {
                 $errors[] = "Password baru minimal 8 karakter.";
@@ -148,12 +138,10 @@ class AdminUserController
         require __DIR__ . '/../views/admin/users/edit.php';
     }
 
-    // Hapus user
     public function delete()
     {
         $id = (int) ($_POST['user_id'] ?? 0);
 
-        // Tidak boleh hapus diri sendiri
         if ($id === (int) $_SESSION['user_id']) {
             header('Location: ' . BASE_URL . 'index.php?page=admin_users&error=self_delete');
             exit;

@@ -1,7 +1,4 @@
 <?php
-// models/Comment.php
-// Model untuk entitas komentar pada tiket
-
 class Comment
 {
     private $conn;

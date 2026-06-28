@@ -29,8 +29,6 @@
             <button type="submit" class="btn btn-primary">Update</button>
         </form>
     <?php endif; ?>
-
-    <!-- TODO: form tambah komentar dan upload lampiran -->
 </div>
 
 <?php require __DIR__ . '/../layout/footer.php'; ?>

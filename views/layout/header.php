@@ -1,4 +1,3 @@
-<!-- views/layout/header.php -->
 <!DOCTYPE html>
 <html lang="id">
 <head>

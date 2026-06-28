@@ -14,7 +14,6 @@
         <label for="kategori_id">Kategori</label>
         <select id="kategori_id" name="kategori_id" required>
             <option value="">-- Pilih Kategori --</option>
-            <!-- TODO: ambil dari tabel kategori secara dinamis -->
             <option value="1">Hardware</option>
             <option value="2">Software</option>
             <option value="3">Jaringan</option>
